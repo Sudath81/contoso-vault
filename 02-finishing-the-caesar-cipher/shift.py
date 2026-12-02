@@ -13,7 +13,7 @@ key: int = int(input("Key: "))
 ciphertext: str = ""
 
 for character in message:
-    if "A" <= character <= "Z":
+    if "A" <= character <= "Z" or "a" <= character <= "z":
         shifted = ord(character) + key
         if shifted > ord("Z"):
             shifted -= ALPHABET_SIZE
@@ -21,16 +21,17 @@ for character in message:
         
     else:
         ciphertext += character
+print("Ciphertext: ", ciphertext)
 plaintext: str = ""
 for character in ciphertext:
-    if "A" <= character <= "Z":
+    if "A" <= character <= "Z" or "a" <= character <= "z":
         shifted = ord(character) - key
         if shifted < ord("A"):
             shifted += ALPHABET_SIZE
         plaintext += chr(shifted)
     else:
         plaintext += character
-print("Ciphertext: ", ciphertext)
+
 print("Plaintext: ", plaintext)
 assert plaintext == message,"Decryption failed"
 
